@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "types": [],
+    "baseUrl": "src",
+    "paths": {
+      "@core/*":     ["app/core/*"],
+      "@features/*": ["app/features/*"],
+      "@shared/*":   ["app/shared/*"],
+      "@layout/*":   ["app/layout/*"],
+      "@env/*":      ["environments/*"]
+    }
+  },
+  "files": [
+    "src/main.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
+}

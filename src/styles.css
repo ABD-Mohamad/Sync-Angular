@@ -1,0 +1,160 @@
+/* src/styles.css
+   Global styles for the F.U Task application.
+   Component-specific styles live in their own .scss files.
+*/
+
+/* ── Tailwind base (if using Tailwind) ──────────────────────────────────── */
+/* Uncomment if Tailwind is configured:
+@import "tailwindcss";
+*/
+
+/* ── Google Fonts ───────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── PrimeNG Lara theme (already loaded via app.config.ts providePrimeNG) ── */
+
+/* ── CSS Reset / Box model ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root variables ─────────────────────────────────────────────────────── */
+:root {
+  --brand:        #2B3EC6;
+  --brand-dark:   #1e2d9a;
+  --brand-light:  rgba(43, 62, 198, 0.08);
+  --success:      #10b981;
+  --danger:       #ef4444;
+  --warn:         #f59e0b;
+  --text-900:     #0f172a;
+  --text-600:     #475569;
+  --text-400:     #94a3b8;
+  --border:       #eef0f8;
+  --surface:      #ffffff;
+  --bg:           #f4f6fb;
+
+  --font:         'DM Sans', sans-serif;
+  --font-serif:   'Instrument Serif', serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --radius-lg:    14px;
+  --radius-md:    10px;
+  --radius-sm:    7px;
+
+  --shadow-sm:    0 1px 4px rgba(15, 23, 42, 0.05);
+  --shadow-md:    0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-900);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent layout shift from scrollbar appearing */
+html { overflow-y: scroll; }
+
+/* ── Scrollbar styling (Webkit) ─────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #e2e8f0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+/* ── PrimeNG global overrides ───────────────────────────────────────────── */
+
+/* p-inputText — consistent with our field styles */
+.p-inputtext {
+  font-family: var(--font) !important;
+  font-size: 13.5px !important;
+  border-radius: var(--radius-md) !important;
+  border-color: #e2e8f0 !important;
+}
+
+.p-inputtext:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(43, 62, 198, 0.1) !important;
+}
+
+/* p-button — brand colour */
+.p-button {
+  font-family: var(--font) !important;
+  font-weight: 600 !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.p-button-primary, .p-button:not(.p-button-outlined):not(.p-button-text) {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+}
+
+.p-button-primary:hover {
+  background: var(--brand-dark) !important;
+  border-color: var(--brand-dark) !important;
+}
+
+/* p-dialog */
+.p-dialog .p-dialog-header {
+  font-family: var(--font) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--text-900) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 18px 22px 14px !important;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 20px 22px !important;
+}
+
+.p-dialog .p-dialog-footer {
+  padding: 14px 22px 18px !important;
+  border-top: 1px solid var(--border) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+/* p-toast */
+.p-toast .p-toast-message {
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font) !important;
+}
+
+/* p-skeleton — neutral background */
+.p-skeleton {
+  background-color: #f1f5f9 !important;
+}
+
+/* p-tag */
+.p-tag {
+  font-family: var(--font) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border-radius: 20px !important;
+  padding: 3px 10px !important;
+}
+
+/* p-progressbar */
+.p-progressbar {
+  background: var(--border) !important;
+  border-radius: 4px !important;
+}
+
+/* ── Utility classes ─────────────────────────────────────────────────────── */
+.w-full { width: 100%; }
+.mt-1   { margin-top: 0.25rem; }
+.mt-2   { margin-top: 0.5rem; }
+.mt-3   { margin-top: 0.75rem; }

@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+    :host {
+      --brand: #2B3EC6; --brand-light: rgba(43,62,198,0.08);
+      --font: 'DM Sans', sans-serif; --font-serif: 'Instrument Serif', serif;
+      --border: #eef0f8;
+    }
+
+    .page { font-family: var(--font); }
+
+    /* ── Header ── */
+    .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px; }
+    .page-title { font-family:var(--font-serif); font-style:italic; font-size:26px; font-weight:400; color:#0f172a; margin:0 0 4px; }
+    .page-sub   { font-size:13px; color:#94a3b8; margin:0; font-style:italic; }
+    .export-btn {
+      display:flex; align-items:center; gap:7px;
+      padding:9px 18px; background:var(--brand); color:white;
+      font-family:var(--font); font-size:13.5px; font-weight:600;
+      border:none; border-radius:9px; cursor:pointer;
+      box-shadow:0 2px 8px rgba(43,62,198,0.3); transition:all 0.2s;
+    }
+    .export-btn:hover { background:#1e2d9a; transform:translateY(-1px); }
+
+    /* ── KPI Row ── */
+    .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+    .kpi-card {
+      background:white; border-radius:14px; border:1px solid var(--border);
+      box-shadow:0 1px 4px rgba(15,23,42,0.05); padding:18px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .kpi-card:hover { box-shadow:0 4px 18px rgba(43,62,198,0.09); transform:translateY(-2px); }
+    .kpi-card__top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .kpi-icon-wrap {
+      width:40px; height:40px; border-radius:10px;
+      background:var(--brand-light); display:flex; align-items:center; justify-content:center;
+    }
+    .kpi-icon-wrap lucide-icon { color:var(--brand); }
+    .kpi-trend { display:flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600; padding:3px 8px; border-radius:20px; }
+    .kpi-trend--up   { background:#f0fdf4; color:#15803d; }
+    .kpi-trend--down { background:#fef2f2; color:#dc2626; }
+    .kpi-trend--flat { background:#f1f5f9; color:#64748b; }
+    .kpi-label { font-size:12.5px; color:#64748b; margin:0 0 4px; }
+    .kpi-value { font-size:28px; font-weight:700; color:#0f172a; margin:0; line-height:1; }
+
+    /* ── Middle Row ── */
+    .mid-row { display:grid; grid-template-columns:1fr 300px; gap:16px; margin-bottom:16px; }
+
+    /* ── Chart & Side Cards ── */
+    .chart-card, .deadlines-card, .milestones-card {
+      background:white; border-radius:14px; border:1px solid var(--border);
+      box-shadow:0 1px 4px rgba(15,23,42,0.05); padding:20px;
+    }
+    .chart-card__header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+    .chart-title { font-size:15px; font-weight:700; color:#0f172a; margin:0 0 3px; }
+    .chart-sub   { font-size:12px; color:#94a3b8; margin:0; }
+    .chart-toggle { display:flex; background:#f1f5f9; border-radius:8px; padding:3px; }
+    .toggle-btn {
+      font-family:var(--font); font-size:12px; font-weight:500;
+      color:#64748b; background:transparent; border:none; padding:5px 12px;
+      border-radius:6px; cursor:pointer; transition:all 0.15s;
+    }
+    .toggle-btn--active { background:white; color:var(--brand); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+    .svg-wrap { width:100%; }
+    .chart-svg { width:100%; height:220px; }
+
+    /* ── Deadlines ── */
+    .deadlines-card { display:flex; flex-direction:column; }
+    .cal-legend { display:flex; align-items:center; gap:8px; font-size:10px; font-weight:700; color:#94a3b8; letter-spacing:0.5px; margin:10px 0 12px; }
+    .cal-dot { width:8px; height:8px; border-radius:2px; margin-right:2px; }
+    .cal-dot--low  { background:#bfdbfe; }
+    .cal-dot--med  { background:#93c5fd; }
+    .cal-dot--high { background:#2563eb; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:16px; }
+    .cal-cell      { aspect-ratio:1; border-radius:4px; background:#f1f5f9; }
+    .cal-cell--low  { background:#dbeafe; }
+    .cal-cell--med  { background:#93c5fd; }
+    .cal-cell--high { background:#2563eb; }
+    .cal-cell--none { background:#f1f5f9; }
+    .critical-section { margin-top:auto; }
+    .critical-label { font-size:10px; font-weight:700; color:#94a3b8; letter-spacing:0.6px; text-transform:uppercase; margin:0 0 10px; }
+    .critical-item { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .critical-bar  { width:3px; height:36px; background:#e2e8f0; border-radius:2px; flex-shrink:0; }
+    .critical-info { flex:1; min-width:0; }
+    .critical-title { display:block; font-size:12.5px; font-weight:600; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .critical-due   { font-size:11px; color:#94a3b8; }
+    .critical-icon { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .critical-icon--urgent  { background:#fef2f2; }
+    .critical-icon--urgent lucide-icon { color:#dc2626; }
+    .critical-icon--refresh { background:#eff6ff; }
+    .critical-icon--refresh lucide-icon { color:#3b82f6; }
+
+    /* ── Milestones ── */
+    .mile-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+    .view-all { font-size:13px; font-weight:600; color:var(--brand); text-decoration:none; }
+    .view-all:hover { text-decoration:underline; }
+    .mile-list { display:flex; flex-direction:column; gap:12px; }
+    .mile-row  { display:grid; grid-template-columns:1fr 200px 120px 90px; align-items:center; gap:16px; padding:12px 14px; border-radius:10px; background:#fafbfe; border:1px solid #f1f5f9; }
+    .mile-info { display:flex; flex-direction:column; gap:2px; }
+    .mile-title { font-size:13.5px; font-weight:600; color:#0f172a; }
+    .mile-dept  { font-size:11.5px; color:#94a3b8; }
+    .mile-progress-wrap { display:flex; align-items:center; gap:8px; }
+    .mile-progress-bar  { flex:1; height:6px; background:#e2e8f0; border-radius:10px; overflow:hidden; }
+    .mile-progress-fill { height:100%; border-radius:10px; transition:width 0.4s; }
+    .mile-fill--on-track { background:#10b981; }
+    .mile-fill--at-risk  { background:#f59e0b; }
+    .mile-fill--delayed  { background:#ef4444; }
+    .mile-pct  { font-size:12px; font-weight:600; color:#64748b; white-space:nowrap; }
+    .mile-due  { font-size:12px; color:#64748b; }
+    .mile-status-badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-align:center; }
+    .mile-badge--on-track { background:#f0fdf4; color:#15803d; }
+    .mile-badge--at-risk  { background:#fffbeb; color:#92400e; }
+    .mile-badge--delayed  { background:#fef2f2; color:#991b1b; }
+  

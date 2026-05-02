@@ -1,0 +1,378 @@
+// src/app/layout/shell/shell.component.scss
+// Additions on top of previous shell styles:
+//   - .nav-label-ar  — Arabic subtitle shown in DH nav items
+//   - .sidebar-fab   — "New Task" floating button visible only for DH (Image 1 bottom-left)
+//   - .version-pill  — topbar version chip (matches "COBALT PRIME 1.2" in Image 2)
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap');
+
+:host {
+  --brand:        #2B3EC6;
+  --brand-dark:   #1e2d9a;
+  --brand-light:  rgba(43, 62, 198, 0.08);
+  --sidebar-w:    242px;
+  --topbar-h:     60px;
+  --font:         'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --border:       #eef0f8;
+  --text-900:     #0f172a;
+  --text-400:     #94a3b8;
+}
+
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f6fb;
+  font-family: var(--font);
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100vh;
+  background: white;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 2px 0 12px rgba(15, 23, 42, 0.04);
+  z-index: 20;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.brand-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-900);
+  letter-spacing: 1px;
+}
+
+.brand-tagline {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  gap: 1px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s;
+  position: relative;
+
+  &:hover { background: var(--brand-light); color: var(--brand); .nav-icon { color: var(--brand); } }
+
+  &--active {
+    background: var(--brand-light);
+    color: var(--brand);
+    font-weight: 600;
+    .nav-icon { color: var(--brand); }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 65%;
+      background: var(--brand);
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+
+.nav-icon  { color: #94a3b8; flex-shrink: 0; transition: color 0.15s; }
+.nav-label { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+
+// Arabic subtitle shown in DH nav (Image 1)
+.nav-label-ar {
+  font-size: 9.5px;
+  color: #94a3b8;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.nav-badge {
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+// ── DH "New Task" FAB — matches the blue button at bottom of DH sidebar ──
+.sidebar-fab {
+  padding: 0 12px 14px;
+  flex-shrink: 0;
+}
+
+.fab-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--brand);
+  color: white;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(43, 62, 198, 0.35);
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--brand-dark);
+    box-shadow: 0 5px 16px rgba(43, 62, 198, 0.45);
+    transform: translateY(-1px);
+  }
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafbfe;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), #4255e8);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; min-width: 0; }
+
+.user-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-900);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-400);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--text-400);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  &:hover { background: #fef2f2; color: #ef4444; }
+}
+
+// ── Main area ─────────────────────────────────────────────────────────────
+.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+
+.topbar {
+  height: var(--topbar-h);
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.topbar-search {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  transition: all 0.15s;
+
+  &:focus-within {
+    background: white;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(43, 62, 198, 0.08);
+  }
+}
+
+.search-icon { color: var(--text-400); flex-shrink: 0; }
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--text-900);
+  padding: 10px 0;
+  &::placeholder { color: var(--text-400); }
+}
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.topbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 13px;
+  color: #64748b;
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+
+  &:hover { background: white; border-color: #cbd5e1; }
+
+  &--icon { position: relative; }
+}
+
+.notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1.5px solid white;
+}
+
+// Version pill — matches "COBALT PRIME 1.2" in Image 2 topbar
+.version-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-900);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+
+.new-task-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: white;
+  background: var(--brand);
+  border: none;
+  border-radius: 9px;
+  padding: 9px 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(43, 62, 198, 0.3);
+  transition: all 0.15s;
+
+  &:hover { background: var(--brand-dark); transform: translateY(-1px); }
+}
+
+.pw-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  padding: 8px 24px;
+  font-size: 13px;
+  color: #92400e;
+  flex-shrink: 0;
+}
+
+.pw-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+  &:hover { text-decoration: underline; }
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  background: #f4f6fb;
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}

@@ -1,0 +1,241 @@
+// src/app/features/auth/layout/auth-layout.component.scss
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+// ── Design tokens ──────────────────────────────────────────────────────────
+:host {
+  --brand:        #2B3EC6;
+  --brand-dark:   #1e2d9a;
+  --brand-light:  rgba(43, 62, 198, 0.12);
+  --surface:      rgba(255, 255, 255, 0.72);
+  --surface-border: rgba(255, 255, 255, 0.55);
+  --text-primary: #0f172a;
+  --text-muted:   #64748b;
+  --text-faint:   #94a3b8;
+  --font-body:    'DM Sans', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+// ── Root ──────────────────────────────────────────────────────────────────
+.auth-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  // Deep cool background
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(99, 125, 255, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 110%, rgba(56, 189, 248, 0.13) 0%, transparent 65%),
+    linear-gradient(168deg, #e8edf8 0%, #eef2fb 40%, #f0f5fc 100%);
+
+  font-family: var(--font-body);
+}
+
+// ── Animated background orbs ─────────────────────────────────────────────
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99,125,255,0.16), transparent 70%);
+  top: -200px;
+  left: -150px;
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(56,189,248,0.12), transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(139,92,246,0.08), transparent 70%);
+  top: 40%;
+  left: 60%;
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, 40px) scale(1.1); }
+}
+@keyframes drift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-50px, -30px) scale(1.08); }
+}
+@keyframes drift3 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+// ── Subtle grid overlay ───────────────────────────────────────────────────
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(43,62,198,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43,62,198,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+// ── Topbar ────────────────────────────────────────────────────────────────
+.auth-topbar {
+  position: relative;
+  z-index: 10;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 1px 0 rgba(43,62,198,0.06);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.brand-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--brand);
+  background: var(--brand-light);
+  border: 1px solid rgba(43,62,198,0.2);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(203,213,225,0.8);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  lucide-icon { color: var(--text-faint); }
+
+  &:hover {
+    background: white;
+    border-color: #cbd5e1;
+    color: var(--text-primary);
+  }
+}
+
+// ── Main content area ────────────────────────────────────────────────────
+.auth-main {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px 24px;
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────
+.auth-footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.footer-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--text-faint);
+  lucide-icon { opacity: 0.6; }
+}
+
+.dot { color: #cbd5e1; font-size: 14px; }
+
+.copyright {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  a {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-faint);
+    text-decoration: none;
+    &:hover { color: var(--text-muted); }
+  }
+
+  span { color: #cbd5e1; }
+}

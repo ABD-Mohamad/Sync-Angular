@@ -1,0 +1,162 @@
+// src/app/features/admin/pages/create-user/create-user.component.scss
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+:host {
+  --brand: #2563eb; --brand-dark: #1d4ed8; --brand-light: rgba(37,99,235,0.08);
+  --border: #e5e7eb; --bg: #f9fafb; --font: 'DM Sans', sans-serif;
+}
+
+.page { font-family: var(--font); background: var(--bg); max-width: 840px; }
+
+// Breadcrumb
+.breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; color: #9ca3af; text-transform: uppercase; }
+.breadcrumb__parent { cursor: pointer; &:hover { color: var(--brand); } }
+.breadcrumb__sep    { color: #d1d5db; }
+.breadcrumb__current { color: var(--brand); }
+
+// Title row
+.page-title-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.page-title { font-size: 28px; font-weight: 700; color: #111827; margin: 0 0 4px; }
+.page-sub   { font-size: 13px; color: #9ca3af; margin: 0; }
+
+.back-btn {
+  display: flex; align-items: center; gap: 7px; padding: 8px 14px;
+  background: white; color: #374151; font-family: var(--font); font-size: 12px; font-weight: 600;
+  border: 1.5px solid #e5e7eb; border-radius: 8px; cursor: pointer; letter-spacing: 0.3px;
+  transition: all 0.14s; white-space: nowrap;
+  &:hover { border-color: var(--brand); color: var(--brand); }
+}
+
+// Enrollment banner — the big blue strip (Image 6)
+.enrollment-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--brand); border-radius: 12px 12px 0 0; padding: 22px 28px;
+  color: white;
+}
+
+.enrollment-banner__left { display: flex; align-items: center; gap: 16px; }
+
+.enrollment-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.enrollment-label { font-size: 9.5px; font-weight: 700; letter-spacing: 1px; opacity: 0.8; margin-bottom: 3px; }
+.enrollment-title { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
+
+.enrollment-right  { text-align: right; }
+.enrollment-unit-label { font-size: 9px; font-weight: 700; letter-spacing: 0.8px; opacity: 0.7; margin-bottom: 3px; }
+.enrollment-unit-name  { font-size: 15px; font-weight: 700; }
+
+// Form card
+.form-card {
+  background: white; border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 12px 12px; padding: 28px 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.7px;
+  color: #6b7280; text-transform: uppercase; display: flex; align-items: center; gap: 8px;
+}
+
+.required { color: #ef4444; font-size: 9px; }
+.optional  { color: #9ca3af; font-size: 9px; }
+
+.input-wrap {
+  position: relative;
+  display: flex; align-items: center;
+}
+
+.input-icon {
+  position: absolute; left: 12px; z-index: 1; color: #9ca3af; pointer-events: none;
+}
+
+.field-input {
+  width: 100%; padding: 10px 12px 10px 36px !important;
+  border: 1.5px solid var(--border) !important; border-radius: 8px !important;
+  font-family: var(--font) !important; font-size: 13.5px !important; color: #111827 !important;
+  outline: none !important; transition: border-color 0.14s !important;
+  &:focus { border-color: var(--brand) !important; box-shadow: 0 0 0 3px rgba(37,99,235,0.1) !important; }
+  &::placeholder { color: #d1d5db !important; }
+  &--password { padding-left: 36px !important; }
+}
+
+::ng-deep .prime-password { width: 100%; }
+::ng-deep .prime-password .p-password-input { padding-left: 36px !important; }
+
+::ng-deep .field-select.p-select {
+  width: 100%; padding-left: 32px;
+  border: 1.5px solid var(--border) !important; border-radius: 8px !important;
+  font-family: var(--font) !important; font-size: 13.5px !important;
+}
+
+// Account Status section
+.status-section {
+  display: flex; align-items: center; gap: 16px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 24px;
+  background: #fafbfe;
+}
+
+.status-section__icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--brand-light); display: flex; align-items: center; justify-content: center;
+  lucide-icon { color: var(--brand); }
+}
+
+.status-section__info { flex: 1; }
+.status-section__title { font-size: 14px; font-weight: 600; color: #111827; margin: 0 0 2px; }
+.status-section__sub { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #9ca3af; margin: 0; text-transform: uppercase; }
+
+.status-toggle-wrap { display: flex; align-items: center; gap: 10px; }
+
+.status-toggle-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #9ca3af;
+  &--on { color: #10b981; }
+}
+
+// Buttons
+.form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+
+.cancel-btn {
+  padding: 11px 22px; background: white; color: #374151;
+  font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0.3px;
+  border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.14s;
+  &:hover { border-color: #9ca3af; }
+}
+
+.submit-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 24px; background: var(--brand); color: white;
+  font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
+  border: none; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.3); transition: all 0.2s;
+  &:hover:not(:disabled) { background: var(--brand-dark); transform: translateY(-1px); }
+  &:disabled { opacity: 0.65; cursor: not-allowed; }
+}
+
+// Info cards
+.info-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.info-card {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.info-card__icon {
+  width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  &--blue   { background: var(--brand-light); lucide-icon { color: var(--brand); } }
+  &--orange { background: #fff7ed; lucide-icon { color: #f97316; } }
+  &--green  { background: #f0fdf4; lucide-icon { color: #10b981; } }
+}
+
+.info-card__label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.8px; color: #9ca3af; text-transform: uppercase; margin-bottom: 8px; }
+.info-card__text  { font-size: 12.5px; color: #6b7280; line-height: 1.55; margin: 0; }
